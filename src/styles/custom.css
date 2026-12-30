@@ -206,6 +206,7 @@ body {
  *   dg-cell-c      done / sorted (teal)
  * Text: dg-t (normal), dg-t-muted, dg-t-a / dg-t-b / dg-t-c (on matching cells).
  * Lines: dg-line, dg-line-a, dg-line-b; arrowheads use dg-head(-a/-b).
+ * Venn diagrams: dg-region(-b/-c) shades a region, dg-outline draws set borders.
  */
 figure.diagram svg.dg {
 	font-family: var(--__sl-font);
@@ -285,6 +286,21 @@ figure.diagram svg.dg {
 }
 .dg .dg-head-b {
 	fill: var(--cse-amber);
+}
+
+.dg .dg-region {
+	fill: color-mix(in srgb, var(--sl-color-accent) 32%, var(--cse-surface));
+}
+.dg .dg-region-b {
+	fill: color-mix(in srgb, var(--cse-amber) 34%, var(--cse-surface));
+}
+.dg .dg-region-c {
+	fill: color-mix(in srgb, var(--cse-teal) 30%, var(--cse-surface));
+}
+.dg .dg-outline {
+	fill: none;
+	stroke: var(--sl-color-gray-2);
+	stroke-width: 1.75;
 }
 
 /* Legend under a diagram. */
