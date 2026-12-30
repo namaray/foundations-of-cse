@@ -88,7 +88,25 @@ void merge_sort(int a[], int lo, int hi, int tmp[]) {
 }
 ```
 
-- $T(n) = 2T(n/2) + \Theta(n) = \Theta(n \log n)$ in **every** case.
+### Why merge sort is O(n log n)
+
+Multiply the number of levels by the work on each level:
+
+- **Levels:** halving $n$ items until each piece has one item takes about $\log_2 n$ steps. The 7 items above need 3 levels of merging.
+- **Work per level:** the merges on one level together handle all $n$ items once, so each level costs $\Theta(n)$. There may be many small merges or one big one, but the total is the same.
+
+| Level (n = 8) | Merges | Items in each result | Work |
+|---|---|---|---|
+| 1 | 4 | 2 | 8 |
+| 2 | 2 | 4 | 8 |
+| 3 | 1 | 8 | 8 |
+
+That is $\log_2 8 = 3$ levels of 8, or 24 in total. In general the cost is $n \times \log_2 n$, so $T(n) = 2T(n/2) + \Theta(n) = \Theta(n \log n)$.
+
+This holds in the **best, average and worst** cases, because the array is always split in the middle, whatever the data looks like. The same argument drawn as a tree is in [Recurrences](/algorithms/recurrences/).
+
+### Properties
+
 - Stable, but needs $O(n)$ extra memory for arrays.
 - The standard choice for **linked lists** and for **external sorting** (data too big for memory).
 

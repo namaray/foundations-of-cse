@@ -98,6 +98,17 @@ which is the formula for $n = k + 1$. $\blacksquare$
 - Base: $0^3 - 0 = 0$, which 3 divides.
 - Step: $(k+1)^3 - (k+1) = (k^3 - k) + 3k^2 + 3k$. The first part is divisible by 3 by the hypothesis, and $3k^2 + 3k = 3(k^2 + k)$ is too. $\blacksquare$
 
+### Why the base case is needed
+
+The inductive step only proves "**if** $P(k)$ is true, **then** $P(k+1)$ is true". It never shows that any $P(k)$ actually is true. Without a base case, you can "prove" something false.
+
+**False claim.** $n = n + 1$ for every $n \ge 1$.
+
+- *Inductive step:* assume $k = k + 1$. Add 1 to both sides: $k + 1 = k + 2$, which is the claim for $k + 1$. The step is valid.
+- *Base case:* $1 = 2$ is false, so the proof fails here.
+
+The dominoes are lined up correctly, but nothing knocks over the first one.
+
 :::tip[Writing induction proofs that get full marks]
 State the claim $P(n)$, do the base case explicitly, write the inductive hypothesis in full, and point out exactly where you use it.
 :::
@@ -132,6 +143,12 @@ Every non-empty set of positive integers has a smallest element. Induction, stro
 <summary>What is wrong with this "proof" that all horses are the same colour? Base n = 1 is fine; for k + 1 horses, remove one horse and then another, and the overlapping groups share a colour.</summary>
 
 The inductive step fails going from $k = 1$ to $k + 1 = 2$: the two groups of one horse each do not overlap, so nothing links their colours.
+</details>
+
+<details>
+<summary>Why does an induction proof need a base case?</summary>
+
+The inductive step only shows that each case implies the next one. The base case gives a first case that is actually true, so the chain has somewhere to start. Without it, false claims such as $n = n + 1$ pass the inductive step.
 </details>
 
 <details>
