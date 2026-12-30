@@ -20,7 +20,7 @@ lesson:
 
 A **relation** $R$ from $A$ to $B$ is a subset of $A \times B$. We write $a \,R\, b$ when $(a, b) \in R$. A relation **on** $A$ is a subset of $A \times A$.
 
-**Example.** On $A = \{1, 2, 3, 4\}$, "divides": $R = \{(1,1), (1,2), (1,3), (1,4), (2,2), (2,4), (3,3), (4,4)\}$.
+**Example.** On $A = \{1, 2, 3, 4\}$, "divides": $R = \{(1,1), (1,2), (1,3), (1,4), \allowbreak (2,2), (2,4), (3,3), (4,4)\}$.
 
 A set with $n$ elements has $2^{n^2}$ relations on it, one for each subset of the $n^2$ pairs.
 
