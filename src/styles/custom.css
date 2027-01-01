@@ -153,6 +153,14 @@ body {
 	background: var(--sl-color-gray-7);
 }
 
+/* ---------- Code ---------- */
+/* Show code exactly as it is typed: JetBrains Mono would merge != -> ++ into one symbol. */
+code,
+pre,
+kbd {
+	font-variant-ligatures: none;
+}
+
 /* ---------- Math ---------- */
 /* Long equations scroll sideways instead of breaking the layout on phones. */
 .katex-display {

@@ -34,6 +34,11 @@ class D:
         cls = 'dg-cell' + (f'-{kind}' if kind and kind != 'plain' else '')
         self.front.append(f'<rect class="{cls}" x="{_f(x)}" y="{_f(y)}" width="{_f(w)}" height="{_f(h)}" rx="{rx}"/>')
 
+    def panel(self, x, y, w, h, kind='', rx=10):
+        """Background box that stays behind lines and arrows (rect() would cover them)."""
+        cls = 'dg-cell' + (f'-{kind}' if kind and kind != 'plain' else '')
+        self.back.append(f'<rect class="{cls}" x="{_f(x)}" y="{_f(y)}" width="{_f(w)}" height="{_f(h)}" rx="{rx}"/>')
+
     def cell(self, x, y, w, h, label, kind='', rx=5, size=None):
         self.rect(x, y, w, h, kind, rx)
         if label != '' and label is not None:

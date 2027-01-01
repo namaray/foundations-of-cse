@@ -7,11 +7,6 @@ from dg import D, N, tidytree
 
 C = Course('database-systems')
 
-
-def panel(d, x, y, w, h, kind='', rx=10):
-    """Background box drawn behind the arrows (rect() would cover them)."""
-    d.raw(f'<rect class="dg-cell{"-" + kind if kind else ""}" x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}"/>', 'back')
-
 # ---------------------------------------------------------------- indexing
 def blocks(d, x, y, data, w=92, hot=()):
     """Data blocks stacked vertically; returns the left-edge point of every record."""
@@ -264,7 +259,7 @@ C.put('concurrency-control', d, 'Updating row 102 takes IX on each ancestor from
 
 # ---------------------------------------------------------------- recovery
 d = D(620, 260, 'db-wal', 'Memory holds buffered pages and log; the log must reach disk before the page.')
-panel(d, 15, 35, 590, 85, 'a'); panel(d, 15, 160, 590, 85)
+d.panel(15, 35, 590, 85, 'a'); d.panel(15, 160, 590, 85)
 d.text(30, 20, 'memory (lost in a crash)', 'a', 'start', 14); d.text(30, 145, 'disk (survives)', 'strong', 'start', 14)
 d.cell(130, 55, 170, 46, 'log: A, 1000 → 500', 'b', size=13); d.cell(380, 55, 170, 46, 'page: A = 500', 'c', size=14)
 d.cell(130, 180, 170, 46, 'log file', 'b', size=14); d.cell(380, 180, 170, 46, 'data: A = 1000', 'c', size=14)
@@ -329,7 +324,7 @@ C.put('nosql', d, 'Spreading data over many machines is what makes joins and str
 
 d = D(640, 305, 'db-nosql4', 'Key-value, document, column-family and graph data models.')
 for x, y, s in ((10, 10, 'key-value'), (325, 10, 'document'), (10, 158, 'column-family'), (325, 158, 'graph')):
-    panel(d, x, y, 305, 138, 'dim', 8); d.text(x + 12, y + 18, s, 'strong', 'start', 14)
+    d.panel(x, y, 305, 138, 'dim', 8); d.text(x + 12, y + 18, s, 'strong', 'start', 14)
 for i, (k, v) in enumerate((('cart:101', '…bytes…'), ('session:7', '…bytes…'))):
     y = 48 + i * 42; d.cell(30, y, 95, 32, k, 'a', size=13); d.line(125, y + 16, 163, y + 16, '', True); d.cell(165, y, 130, 32, v, '', size=13)
 d.cell(345, 60, 50, 32, '101', 'a', size=13); d.line(395, 76, 420, 76, '', True); d.rect(422, 32, 196, 106, '')
