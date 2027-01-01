@@ -48,16 +48,51 @@ A `Report` class that calculates figures, formats them as HTML **and** saves the
 *Classes should be open for extension but closed for modification.*
 
 ```java
-// Violation: every new shape means editing this method
+// VIOLATION: every new shape means editing this method
 double area(Object s) {
-    if (s instanceof Circle c) return Math.PI * c.r * c.r;
-    if (s instanceof Square q) return q.side * q.side;
-    // add a branch for every new shape...
+    if (s instanceof Circle c) {
+        return Math.PI * c.r * c.r;
+    }
+    if (s instanceof Square q) {
+        return q.side * q.side;
+    }
+    // ... and one more branch for every new shape
+    throw new IllegalArgumentException("Unknown shape");
+}
+```
+
+```java
+// FOLLOWING OCP: each shape knows its own area
+interface Shape {
+    double area();
 }
 
-// Following OCP: new shapes add a class; existing code is untouched
-interface Shape { double area(); }
-class Circle implements Shape { public double area() { return Math.PI * r * r; } }
+class Circle implements Shape {
+    private final double r;
+
+    Circle(double r) {
+        this.r = r;
+    }
+
+    @Override
+    public double area() {
+        return Math.PI * r * r;
+    }
+}
+
+// A new shape is a new class. Nothing above is edited.
+class Square implements Shape {
+    private final double side;
+
+    Square(double side) {
+        this.side = side;
+    }
+
+    @Override
+    public double area() {
+        return side * side;
+    }
+}
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,672px)" class="dg" viewBox="0 0 600 195" role="img" aria-labelledby="oop-ocp-t"><title id="oop-ocp-t">With an if chain a new shape changes area(); with an interface it only adds a class.</title><defs><marker id="ah-oop-ocp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-ocp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-ocp-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="dg-line" d="M326,125 V103 H430" stroke-dasharray="5 4"/><path class="dg-line" d="M430,85 V103" stroke-dasharray="5 4"/><path class="dg-line" d="M430,125 V103 H430" stroke-dasharray="5 4"/><path class="dg-line" d="M430,85 V103" stroke-dasharray="5 4"/><path class="dg-line" d="M534,125 V103 H430" stroke-dasharray="5 4"/><path class="dg-line" d="M430,85 V103" stroke-dasharray="5 4"/><text class="dg-t-strong" x="125" y="14" text-anchor="middle" style="font-size:14px">if chain</text><text class="dg-t-strong" x="430" y="14" text-anchor="middle" style="font-size:14px">interface</text><rect class="dg-cell" x="10" y="34" width="230" height="103" rx="4"/><rect class="dg-cell" x="10" y="34" width="230" height="30" rx="4"/><text class="dg-t-strong" x="125" y="49" text-anchor="middle" style="font-size:14px">area(Object s)</text><text class="" x="20" y="79.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">if Circle ...</text><text class="" x="20" y="100.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">if Square ...</text><text class="dg-t-b" x="20" y="121.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">if Triangle ...   edited</text><rect class="dg-cell-a" x="360" y="34" width="140" height="38" rx="5"/><text class="dg-t-a" x="430.0" y="53.0" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">Shape</text><rect class="dg-cell" x="278" y="125" width="96" height="38" rx="5"/><text x="326" y="144" text-anchor="middle" style="font-size:14px">Circle</text><path class="dg-cell" d="M430,72 l-8,13 h16 Z"/><rect class="dg-cell" x="382" y="125" width="96" height="38" rx="5"/><text x="430" y="144" text-anchor="middle" style="font-size:14px">Square</text><path class="dg-cell" d="M430,72 l-8,13 h16 Z"/><rect class="dg-cell-c" x="486" y="125" width="96" height="38" rx="5"/><text class="dg-t-c" x="534" y="144" text-anchor="middle" style="font-size:14px">Triangle</text><path class="dg-cell" d="M430,72 l-8,13 h16 Z"/><text class="dg-t-b" x="125" y="180" text-anchor="middle" style="font-size:13px">working code is opened again</text><text class="dg-t-c" x="534" y="180" text-anchor="middle" style="font-size:13px">new file only</text></svg><figcaption>Adding a Triangle in both designs. Code that nobody edits cannot be broken by the edit.</figcaption></figure>
@@ -85,14 +120,33 @@ A single `Worker` interface with `work()` and `eat()` forces a `Robot` class to 
 *High-level modules should not depend on low-level modules; both should depend on abstractions.*
 
 ```java
-// Violation: OrderService is welded to MySQL
-class OrderService { private MySqlDatabase db = new MySqlDatabase(); }
-
-// Following DIP: depend on an interface and receive the implementation
-interface Database { void save(Order o); }
+// VIOLATION: OrderService creates its own MySQL database,
+// so it can never work with anything else
 class OrderService {
+    private MySqlDatabase db = new MySqlDatabase();
+}
+```
+
+```java
+// FOLLOWING DIP: depend on an interface
+interface Database {
+    void save(Order order);
+}
+
+class OrderService {
+
+    // Only the interface is mentioned here
     private final Database db;
-    OrderService(Database db) { this.db = db; }    // dependency injection
+
+    // Dependency injection: whoever creates the service
+    // decides which database to hand over
+    OrderService(Database db) {
+        this.db = db;
+    }
+
+    void placeOrder(Order order) {
+        db.save(order);
+    }
 }
 ```
 
@@ -124,9 +178,18 @@ Ensures a class has **only one instance**, with a global access point: for examp
 
 ```java
 public class Config {
+
+    // The one and only object, created when the class is loaded
     private static final Config INSTANCE = new Config();
-    private Config() {}                       // private constructor: no outside "new"
-    public static Config getInstance() { return INSTANCE; }
+
+    // Private constructor: nobody outside can write new Config()
+    private Config() {
+    }
+
+    // The only way to get the object
+    public static Config getInstance() {
+        return INSTANCE;
+    }
 }
 ```
 
@@ -141,11 +204,29 @@ Use sparingly: singletons are global state, which makes testing harder.
 Lets code create objects through a method instead of naming the concrete class, so the exact type can vary.
 
 ```java
-interface Notification { void send(String msg); }
-class EmailNotification implements Notification { public void send(String m) { /* ... */ } }
-class SmsNotification   implements Notification { public void send(String m) { /* ... */ } }
+// What every notification can do
+interface Notification {
+    void send(String message);
+}
 
+class EmailNotification implements Notification {
+    @Override
+    public void send(String message) {
+        System.out.println("Email: " + message);
+    }
+}
+
+class SmsNotification implements Notification {
+    @Override
+    public void send(String message) {
+        System.out.println("SMS: " + message);
+    }
+}
+
+// The only class that knows the concrete names above
 class NotificationFactory {
+
+    // Returns the interface type, so callers never see the real class
     static Notification create(String type) {
         return switch (type) {
             case "email" -> new EmailNotification();
@@ -154,6 +235,10 @@ class NotificationFactory {
         };
     }
 }
+
+// Using the factory
+Notification n = NotificationFactory.create("sms");
+n.send("Hi");    // prints SMS: Hi
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,694px)" class="dg" viewBox="0 0 620 170" role="img" aria-labelledby="oop-factory-t"><title id="oop-factory-t">The program asks the factory for &quot;sms&quot; and receives some Notification.</title><defs><marker id="ah-oop-factory" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-factory-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-factory-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="dg-line-a" x1="115" y1="74" x2="233" y2="74" marker-end="url(#ah-oop-factory-a)"/><line class="dg-line-b" x1="235" y1="94" x2="117" y2="94" marker-end="url(#ah-oop-factory-b)" stroke-dasharray="5 4"/><line class="dg-line" x1="365" y1="82" x2="453" y2="42" marker-end="url(#ah-oop-factory)" stroke-dasharray="5 4"/><line class="dg-line-a" x1="365" y1="82" x2="453" y2="122" marker-end="url(#ah-oop-factory-a)"/><rect class="dg-cell" x="5" y="60" width="110" height="44" rx="5"/><text x="60" y="82" text-anchor="middle" style="font-size:14px">program</text><rect class="dg-cell-a" x="235" y="60" width="130" height="44" rx="5"/><text class="dg-t-a" x="300" y="82" text-anchor="middle" style="font-size:14px">factory</text><text class="dg-t-a" x="174" y="60" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12px">create("sms")</text><text class="dg-t-b" x="174" y="110" text-anchor="middle" style="font-size:13px">a Notification</text><rect class="dg-cell-dim" x="455" y="20" width="160" height="44" rx="5"/><text x="535" y="42" text-anchor="middle" style="font-size:14px">EmailNotification</text><rect class="dg-cell-c" x="455" y="100" width="160" height="44" rx="5"/><text class="dg-t-c" x="535" y="122" text-anchor="middle" style="font-size:14px">SmsNotification</text><text class="dg-t-muted" x="300" y="154" text-anchor="middle" style="font-size:13px">only the factory knows these names</text></svg><figcaption>The program orders by description and receives something it can call send() on.</figcaption></figure>
@@ -165,15 +250,37 @@ class NotificationFactory {
 When one object (the **subject**) changes, all its registered **observers** are notified automatically. Used for event listeners, GUI updates, and publish/subscribe systems.
 
 ```java
-interface Observer { void update(int temperature); }
+// Anything that wants to be told about a new temperature
+interface Observer {
+    void update(int temperature);
+}
 
+// The subject: the object being watched
 class WeatherStation {
+
+    // Everyone who has subscribed so far
     private final List<Observer> observers = new ArrayList<>();
-    void subscribe(Observer o) { observers.add(o); }
+
+    void subscribe(Observer o) {
+        observers.add(o);
+    }
+
     void setTemperature(int t) {
-        for (Observer o : observers) o.update(t);   // notify everyone
+        // Tell every subscriber about the change
+        for (Observer o : observers) {
+            o.update(t);
+        }
     }
 }
+
+// Using it: each observer here is a one-line lambda
+WeatherStation station = new WeatherStation();
+station.subscribe(t -> System.out.println("Phone: " + t));
+station.subscribe(t -> System.out.println("Display: " + t));
+
+station.setTemperature(30);
+// prints Phone: 30
+// prints Display: 30
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,672px)" class="dg" viewBox="0 0 600 190" role="img" aria-labelledby="oop-observer-t"><title id="oop-observer-t">The weather station calls update(30) on each subscribed observer.</title><defs><marker id="ah-oop-observer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-observer-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-observer-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="dg-line-a" x1="180" y1="92" x2="428" y2="32" marker-end="url(#ah-oop-observer-a)"/><line class="dg-line-a" x1="180" y1="92" x2="428" y2="94" marker-end="url(#ah-oop-observer-a)"/><rect class="dg-cell-a" x="10" y="62" width="170" height="60" rx="5"/><text class="dg-t-a" x="95" y="82" text-anchor="middle" style="font-size:14px">WeatherStation</text><text class="dg-t-a" x="95" y="104" text-anchor="middle" style="font-size:14px">28 → 30</text><rect class="dg-cell-c" x="430" y="10" width="160" height="44" rx="5"/><text class="dg-t-c" x="510" y="32" text-anchor="middle" style="font-size:14px">phone app</text><rect class="dg-cell-c" x="430" y="72" width="160" height="44" rx="5"/><text class="dg-t-c" x="510" y="94" text-anchor="middle" style="font-size:14px">wall display</text><rect class="dg-cell-dim" x="430" y="134" width="160" height="44" rx="5"/><text x="510" y="156" text-anchor="middle" style="font-size:14px">heating</text><text class="dg-t-a" x="300" y="40" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">update(30)</text><text class="dg-t-muted" x="420" y="156" text-anchor="end" style="font-size:13px">not subscribed, not told</text></svg><figcaption>One change, one message to everyone on the list. New observers join the list without any change to the station.</figcaption></figure>
@@ -187,15 +294,49 @@ class WeatherStation {
 Defines a family of interchangeable algorithms behind one interface, so the algorithm can be chosen at run time.
 
 ```java
-interface PaymentStrategy { void pay(double amount); }
-class CardPayment   implements PaymentStrategy { public void pay(double a) { /* ... */ } }
-class BkashPayment  implements PaymentStrategy { public void pay(double a) { /* ... */ } }
+// The family of algorithms: different ways to pay
+interface PaymentStrategy {
+    void pay(double amount);
+}
+
+class CardPayment implements PaymentStrategy {
+    @Override
+    public void pay(double amount) {
+        System.out.println("Card: " + amount);
+    }
+}
+
+class BkashPayment implements PaymentStrategy {
+    @Override
+    public void pay(double amount) {
+        System.out.println("bKash: " + amount);
+    }
+}
 
 class Checkout {
+
+    // Checkout knows only the interface, not the concrete classes
     private PaymentStrategy strategy;
-    void setStrategy(PaymentStrategy s) { strategy = s; }
-    void complete(double amount) { strategy.pay(amount); }
+
+    // The algorithm can be swapped while the program runs
+    void setStrategy(PaymentStrategy s) {
+        strategy = s;
+    }
+
+    // Passes the work to whichever strategy is set
+    void complete(double amount) {
+        strategy.pay(amount);
+    }
 }
+
+// Using it
+Checkout checkout = new Checkout();
+
+checkout.setStrategy(new CardPayment());
+checkout.complete(500);    // prints Card: 500.0
+
+checkout.setStrategy(new BkashPayment());
+checkout.complete(500);    // prints bKash: 500.0
 ```
 
 Strategy replaces long `if`/`switch` chains with polymorphism, following the open/closed principle.

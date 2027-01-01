@@ -22,7 +22,13 @@ lesson:
 Abstraction means exposing **what** something does while hiding **how**. In OOP it is achieved with abstract classes and interfaces: code depends on the abstract type, and any concrete class satisfying it can be plugged in.
 
 ```java
-void printAll(List<String> items) { ... }   // works with ArrayList, LinkedList, ...
+// The parameter type is the interface List, not one particular class.
+// So this works with an ArrayList, a LinkedList, or any other list.
+void printAll(List<String> items) {
+    for (String item : items) {
+        System.out.println(item);
+    }
+}
 ```
 
 `printAll` neither knows nor cares which kind of list it receives.
@@ -64,20 +70,37 @@ A derived class that doesn't override every pure virtual function is itself abst
 ## 3. Abstract classes in Java
 
 ```java
+// "abstract" means: you cannot write new Employee(...)
 abstract class Employee {
-    protected String name;                       // can hold state
-    Employee(String name) { this.name = name; }  // can have constructors
 
-    abstract double salary();                    // no body: subclasses must implement
+    // An abstract class can hold data ...
+    protected String name;
 
-    void printPayslip() {                        // concrete method using the abstract one
+    // ... and a constructor, which subclasses call with super()
+    Employee(String name) {
+        this.name = name;
+    }
+
+    // Abstract method: no body, so every subclass must write its own
+    abstract double salary();
+
+    // Ordinary method: written once here, shared by all subclasses
+    void printPayslip() {
         System.out.println(name + ": " + salary());
     }
 }
 
 class Manager extends Employee {
-    Manager(String n) { super(n); }
-    double salary() { return 80000; }
+
+    Manager(String name) {
+        super(name);    // let Employee store the name
+    }
+
+    // Fills in the missing method
+    @Override
+    double salary() {
+        return 80000;
+    }
 }
 ```
 
@@ -95,22 +118,42 @@ An **interface** declares what a class can do, without saying how.
 
 ```java
 interface Drawable {
-    void draw();                         // implicitly public and abstract
 
-    default void drawTwice() {           // Java 8+: method with a default body
-        draw(); draw();
+    // No body: every class that implements Drawable must write this.
+    // It is public and abstract even though we did not say so.
+    void draw();
+
+    // Default method (Java 8+): has a body, so classes get it for free
+    default void drawTwice() {
+        draw();
+        draw();
     }
 
-    static Drawable empty() {            // Java 8+: static helper
-        return () -> {};
+    // Static method (Java 8+): called as Drawable.empty()
+    static Drawable empty() {
+        return () -> {};    // a Drawable that draws nothing
     }
 }
 
-interface Resizable { void resize(double factor); }
+interface Resizable {
+    void resize(double factor);
+}
 
-class Image implements Drawable, Resizable {     // implements several interfaces
-    public void draw() { System.out.println("Drawing image"); }
-    public void resize(double f) { /* ... */ }
+// One class can implement several interfaces
+class Image implements Drawable, Resizable {
+    private double width = 100;
+
+    // From Drawable (must be public)
+    @Override
+    public void draw() {
+        System.out.println("Drawing image, width " + width);
+    }
+
+    // From Resizable (must be public)
+    @Override
+    public void resize(double factor) {
+        width = width * factor;
+    }
 }
 ```
 

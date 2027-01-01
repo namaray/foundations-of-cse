@@ -41,17 +41,30 @@ OOP does not replace procedural thinking (methods are still written step by step
 ```java
 // Java
 class BankAccount {
+
+    // State: what each account remembers
     private String owner;
     private double balance;
 
-    BankAccount(String owner) { this.owner = owner; }
+    // Constructor: runs when a new account is created
+    BankAccount(String owner) {
+        this.owner = owner;
+    }
 
-    void deposit(double amount) { balance += amount; }
-    double getBalance() { return balance; }
+    // Behaviour: what an account can do
+    void deposit(double amount) {
+        balance += amount;
+    }
+
+    double getBalance() {
+        return balance;
+    }
 }
 
-BankAccount a = new BankAccount("Rina");   // an object
+// Using the class: create an object, then call its methods
+BankAccount a = new BankAccount("Rina");
 a.deposit(500);
+System.out.println(a.getBalance());    // prints 500.0
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,672px)" class="dg" viewBox="0 0 600 200" role="img" aria-labelledby="oop-class-t"><title id="oop-class-t">One class BankAccount and two objects made from it with different values.</title><defs><marker id="ah-oop-class" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-class-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-class-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="dg-line" x1="210" y1="80" x2="378" y2="53" marker-end="url(#ah-oop-class)" stroke-dasharray="5 4"/><line class="dg-line" x1="210" y1="115" x2="378" y2="153" marker-end="url(#ah-oop-class)" stroke-dasharray="5 4"/><rect class="dg-cell" x="10" y="30" width="200" height="134" rx="4"/><rect class="dg-cell-a" x="10" y="30" width="200" height="30" rx="4"/><text class="dg-t-a" x="110" y="45" text-anchor="middle" style="font-size:14px">BankAccount</text><text class="" x="20" y="75.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">owner</text><text class="" x="20" y="96.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">balance</text><line class="dg-line" x1="10" y1="112" x2="210" y2="112"/><text class="" x="20" y="127.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">deposit()</text><text class="" x="20" y="148.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">getBalance()</text><rect class="dg-cell" x="380" y="12" width="210" height="82" rx="4"/><rect class="dg-cell-c" x="380" y="12" width="210" height="30" rx="4"/><text class="dg-t-c" x="485" y="27" text-anchor="middle" style="font-size:14px">a : BankAccount</text><text class="" x="390" y="57.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">owner = "Rina"</text><text class="" x="390" y="78.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">balance = 500</text><rect class="dg-cell" x="380" y="112" width="210" height="82" rx="4"/><rect class="dg-cell-c" x="380" y="112" width="210" height="30" rx="4"/><text class="dg-t-c" x="485" y="127" text-anchor="middle" style="font-size:14px">b : BankAccount</text><text class="" x="390" y="157.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">owner = "Tanvir"</text><text class="" x="390" y="178.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">balance = 0</text><text class="dg-t-muted" x="295" y="46" text-anchor="middle" style="font-size:13px">new</text><text class="dg-t-muted" x="295" y="152" text-anchor="middle" style="font-size:13px">new</text><text class="dg-t-muted" x="110" y="184" text-anchor="middle" style="font-size:13px">the class: no values</text></svg><figcaption>The class lists what every account has. Each object fills in its own values, while the methods are shared.</figcaption></figure>

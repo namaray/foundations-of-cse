@@ -71,16 +71,25 @@ Stack<string> names;    // a separate stack of strings
 ## 3. Java generics
 
 ```java
+// T stands for a type that is chosen later
 class Box<T> {
     private T value;
-    void set(T v) { value = v; }
-    T get() { return value; }
+
+    void set(T v) {
+        value = v;
+    }
+
+    T get() {
+        return value;
+    }
 }
 
-Box<String> b = new Box<>();     // diamond operator infers the type
+// Here T becomes String. The empty <> means "work it out yourself".
+Box<String> b = new Box<>();
 b.set("hello");
-String s = b.get();              // no cast needed
-// b.set(42);                    // compile-time error
+String s = b.get();    // no cast needed
+
+// b.set(42);          // compile error: 42 is not a String
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,694px)" class="dg" viewBox="0 0 620 185" role="img" aria-labelledby="oop-boxsafe-t"><title id="oop-boxsafe-t">A box of Object fails at run time; Box&lt;String&gt; refuses the wrong value at compile time.</title><defs><marker id="ah-oop-boxsafe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-boxsafe-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-boxsafe-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="dg-line" x1="145" y1="51" x2="218" y2="51" marker-end="url(#ah-oop-boxsafe)"/><line class="dg-line" x1="350" y1="51" x2="413" y2="51" marker-end="url(#ah-oop-boxsafe)"/><line class="dg-line" x1="145" y1="131" x2="218" y2="131" marker-end="url(#ah-oop-boxsafe)"/><line class="dg-line" x1="350" y1="131" x2="413" y2="131" marker-end="url(#ah-oop-boxsafe)" stroke-dasharray="5 4"/><rect class="dg-cell-a" x="5" y="30" width="140" height="42" rx="5"/><text class="dg-t-a" x="75.0" y="51.0" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">box of Object</text><text class="dg-t-muted" x="181" y="38" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:11.5px">set(42)</text><rect class="dg-cell" x="220" y="30" width="130" height="42" rx="5"/><text x="285" y="51" text-anchor="middle" style="font-size:14px">accepts 42</text><rect class="dg-cell-b" x="415" y="30" width="150" height="42" rx="5"/><text class="dg-t-b" x="490.0" y="51.0" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">(String) get()</text><text class="dg-t-b" x="490" y="87" text-anchor="middle" style="font-size:13px">crash while running</text><rect class="dg-cell-a" x="5" y="110" width="140" height="42" rx="5"/><text class="dg-t-a" x="75.0" y="131.0" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">Box&lt;String></text><text class="dg-t-muted" x="181" y="118" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:11.5px">set(42)</text><rect class="dg-cell-c" x="220" y="110" width="130" height="42" rx="5"/><text class="dg-t-c" x="285" y="131" text-anchor="middle" style="font-size:14px">refuses 42</text><rect class="dg-cell-c" x="415" y="110" width="150" height="42" rx="5"/><text class="dg-t-c" x="490.0" y="131.0" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">get()</text><text class="dg-t-c" x="490" y="167" text-anchor="middle" style="font-size:13px">always a String</text><text class="dg-t-c" x="285" y="167" text-anchor="middle" style="font-size:13px">error while compiling</text><text class="dg-t-muted" x="285" y="87" text-anchor="middle" style="font-size:13px">no complaint yet</text></svg><figcaption>The mistake is the same in both rows. Generics only move the moment you find out, from your users&#x27; screen to your own.</figcaption></figure>
@@ -90,8 +99,14 @@ String s = b.get();              // no cast needed
 **Generic method:**
 
 ```java
+// T can be any type whose objects can be compared with each other
 static <T extends Comparable<T>> T max(T a, T b) {
-    return a.compareTo(b) > 0 ? a : b;
+
+    // compareTo gives a positive number when a is larger than b
+    if (a.compareTo(b) > 0) {
+        return a;
+    }
+    return b;
 }
 ```
 

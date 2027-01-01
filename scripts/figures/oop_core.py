@@ -328,7 +328,7 @@ for i, (o, r, k) in enumerate((('Circle', 'a pointer to the Circle', 'c'), ('Squ
     d.cell(5, y, 80, 42, 'Shape *', 'a', size=14); d.line(85, y + 21, 138, y + 21, 'a', True); d.cell(140, y, 90, 42, o, '', size=14)
     d.line(230, y + 21, 398, y + 21, k if k == 'b' else '', True); d.text(314, y + 8, 'really a Circle?', 'muted', size=12.5); d.text(314, y + 36, 'yes' if i == 0 else 'no', k, size=13); d.cell(400, y, 190, 42, r, k, size=14)
 C.put('polymorphism', d, 'dynamic_cast<Circle *>(s) asks the object what it is before answering. That is why you must test the result for nullptr.',
-      before='```java\nif (shape instanceof Circle c) {')
+      before='```java\n// Java 16+: test the type and get a Circle variable in one step')
 
 # ---------------------------------------------------------------- abstraction
 d = D(600, 190, 'oop-plug', 'printAll depends only on the List interface, which ArrayList and LinkedList implement.')

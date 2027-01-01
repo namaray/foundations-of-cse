@@ -24,30 +24,49 @@ Compare a class with public fields:
 
 ```java
 class Account {
-    public double balance;
+    public double balance;    // anyone can change this
 }
 
-acct.balance = -1000;      // nothing stops an invalid state
+// Somewhere else in the program
+Account acct = new Account();
+acct.balance = -1000;    // nothing stops an invalid state
 ```
 
 with an encapsulated one:
 
 ```java
 class Account {
+
+    // Hidden: can only be changed by the methods below
     private double balance;
 
     public void deposit(double amount) {
-        if (amount <= 0) throw new IllegalArgumentException("Deposit must be positive");
+        // Check first ...
+        if (amount <= 0) {
+            throw new IllegalArgumentException(
+                "Deposit must be positive");
+        }
+        // ... change second
         balance += amount;
     }
 
     public void withdraw(double amount) {
-        if (amount <= 0) throw new IllegalArgumentException("Withdrawal must be positive");
-        if (amount > balance) throw new IllegalStateException("Insufficient funds");
+        // Rule 1: no negative or zero withdrawals
+        if (amount <= 0) {
+            throw new IllegalArgumentException(
+                "Withdrawal must be positive");
+        }
+        // Rule 2: you cannot take out more than you have
+        if (amount > balance) {
+            throw new IllegalStateException("Insufficient funds");
+        }
         balance -= amount;
     }
 
-    public double getBalance() { return balance; }
+    // Lets others read the balance, but not change it
+    public double getBalance() {
+        return balance;
+    }
 }
 ```
 
@@ -82,11 +101,20 @@ class Student {
     private String name;
     private double cgpa;
 
-    public String getName() { return name; }
+    // name has a getter but no setter, so it is read-only
+    public String getName() {
+        return name;
+    }
 
-    public double getCgpa() { return cgpa; }
+    public double getCgpa() {
+        return cgpa;
+    }
+
+    // The setter refuses values that make no sense
     public void setCgpa(double cgpa) {
-        if (cgpa < 0 || cgpa > 4) throw new IllegalArgumentException("CGPA must be 0-4");
+        if (cgpa < 0 || cgpa > 4) {
+            throw new IllegalArgumentException("CGPA must be 0-4");
+        }
         this.cgpa = cgpa;
     }
 }
@@ -105,6 +133,7 @@ A class whose every field has a plain public getter and setter is barely better 
 
 ```java
 public List<String> getCourses() {
+    // Callers can read this list, but add() and clear() will throw
     return Collections.unmodifiableList(courses);
 }
 ```
@@ -127,7 +156,10 @@ How to make one (in Java):
 **`final` alone is not enough.** `private final List<String> items` stops `items` from being pointed at another list, but `items.add("x")` still changes the list itself. That is why step 4 is needed.
 
 ```java
+// final class: nobody can extend it and add changing behaviour
 public final class Money {
+
+    // final fields: set once in the constructor, never again
     private final long amount;
     private final String currency;
 
@@ -136,7 +168,8 @@ public final class Money {
         this.currency = currency;
     }
 
-    public Money add(Money other) {            // returns a new object instead of changing this one
+    // No setters. "Changing" the amount means making a new object.
+    public Money add(Money other) {
         return new Money(amount + other.amount, currency);
     }
 }

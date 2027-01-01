@@ -78,14 +78,22 @@ auto s = std::make_shared<Rectangle>(2, 2);   // reference-counted shared owners
 **Java is always pass-by-value.** For objects, the **value passed is the reference**, so:
 
 ```java
+// sb is a copy of the caller's reference.
+// Both point to the same object.
 void change(StringBuilder sb) {
-    sb.append(" world");      // modifies the caller's object: same object, reached through a copy of the reference
-    sb = new StringBuilder("new");   // only reassigns the local copy; the caller doesn't see it
+
+    // Changes the shared object, so the caller sees it
+    sb.append(" world");
+
+    // Points only the local copy at a new object.
+    // The caller does not notice.
+    sb = new StringBuilder("new");
 }
 
+// Calling it
 StringBuilder s = new StringBuilder("hello");
 change(s);
-System.out.println(s);        // hello world
+System.out.println(s);    // prints hello world
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,717px)" class="dg" viewBox="0 0 640 205" role="img" aria-labelledby="oop-passing-t"><title id="oop-passing-t">append changes the shared object; reassigning sb only moves the local copy of the reference.</title><defs><marker id="ah-oop-passing" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-passing-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-passing-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="dg-line-a" x1="78" y1="64" x2="173" y2="64" marker-end="url(#ah-oop-passing-a)"/><line class="dg-line-a" x1="403" y1="64" x2="498" y2="64" marker-end="url(#ah-oop-passing-a)"/><line class="dg-line-b" x1="78" y1="144" x2="200" y2="85" marker-end="url(#ah-oop-passing-b)"/><line class="dg-line-b" x1="403" y1="144" x2="498" y2="144" marker-end="url(#ah-oop-passing-b)"/><text class="dg-t-strong" x="155" y="14" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">after sb.append(" world")</text><text class="dg-t-strong" x="45" y="56" text-anchor="end" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">s</text><text class="dg-t-muted" x="45" y="74" text-anchor="end" style="font-size:11.5px">caller</text><rect class="dg-cell-a" x="55" y="45" width="46" height="38" rx="3"/><circle class="dg-head-a" cx="78" cy="64" r="4.5"/><text class="dg-t-strong" x="45" y="136" text-anchor="end" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">sb</text><text class="dg-t-muted" x="45" y="154" text-anchor="end" style="font-size:11.5px">method</text><rect class="dg-cell-b" x="55" y="125" width="46" height="38" rx="3"/><circle class="dg-head-b" cx="78" cy="144" r="4.5"/><rect class="dg-cell-c" x="175" y="45" width="130" height="38" rx="5"/><text class="dg-t-c" x="240" y="64" text-anchor="middle" style="font-size:14px">hello world</text><text class="dg-t-strong" x="480" y="14" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">after sb = new StringBuilder("new")</text><text class="dg-t-strong" x="370" y="56" text-anchor="end" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">s</text><text class="dg-t-muted" x="370" y="74" text-anchor="end" style="font-size:11.5px">caller</text><rect class="dg-cell-a" x="380" y="45" width="46" height="38" rx="3"/><circle class="dg-head-a" cx="403" cy="64" r="4.5"/><text class="dg-t-strong" x="370" y="136" text-anchor="end" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">sb</text><text class="dg-t-muted" x="370" y="154" text-anchor="end" style="font-size:11.5px">method</text><rect class="dg-cell-b" x="380" y="125" width="46" height="38" rx="3"/><circle class="dg-head-b" cx="403" cy="144" r="4.5"/><rect class="dg-cell-c" x="500" y="45" width="130" height="38" rx="5"/><text class="dg-t-c" x="565" y="64" text-anchor="middle" style="font-size:14px">hello world</text><rect class="dg-cell" x="500" y="125" width="130" height="38" rx="5"/><text x="565" y="144" text-anchor="middle" style="font-size:14px">new</text><text class="dg-t-c" x="155" y="190" text-anchor="middle" style="font-size:14px">the caller sees the change</text><text class="dg-t-muted" x="480" y="190" text-anchor="middle" style="font-size:14px">the caller sees nothing</text></svg><figcaption>Two arrows to one object, then the method turns its own arrow away. The caller&#x27;s arrow never moves.</figcaption></figure>
@@ -114,12 +122,22 @@ int main() {
 // Java
 import java.util.List;
 
+// Everything must be inside a class
 public class Main {
+
+    // The program starts here
     public static void main(String[] args) {
+
+        // List<Integer>, not List<int>: generics need wrapper types
         List<Integer> nums = List.of(3, 1, 2);
+
+        // For each number n in the list, add it to sum
         int sum = 0;
-        for (int n : nums) sum += n;
-        System.out.println("Sum: " + sum);
+        for (int n : nums) {
+            sum += n;
+        }
+
+        System.out.println("Sum: " + sum);    // prints Sum: 6
     }
 }
 ```

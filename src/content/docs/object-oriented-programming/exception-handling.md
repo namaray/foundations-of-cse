@@ -32,18 +32,28 @@ Returning error codes (like C's `-1`) is easy to ignore and mixes error checks i
 ```java
 // Java
 static int divide(int a, int b) {
-    if (b == 0) throw new ArithmeticException("Division by zero");
+    if (b == 0) {
+        // Stop here and report the problem to the caller
+        throw new ArithmeticException("Division by zero");
+    }
     return a / b;
 }
 
 try {
+    // Code that might fail
     System.out.println(divide(10, 0));
-    System.out.println("not reached");
+    System.out.println("not reached");    // skipped after the throw
+
 } catch (ArithmeticException e) {
+    // Runs only if an ArithmeticException was thrown
     System.out.println("Error: " + e.getMessage());
+
 } finally {
+    // Runs in every case
     System.out.println("Always runs");
 }
+
+// Output:
 // Error: Division by zero
 // Always runs
 ```
@@ -101,8 +111,11 @@ When an exception is thrown, the runtime leaves the current function and each ca
 **How to tell them apart:** ask "could careful code have prevented this?" A null reference: yes, check first, so it is unchecked. A file that someone deleted a second ago: no, so it is checked, and the compiler makes you plan for it.
 
 ```java
-void readConfig() throws IOException {      // declares a checked exception
-    Files.readString(Path.of("config.txt"));
+// "throws" warns the caller: this method may fail with an IOException.
+// The caller must catch it or declare it too.
+void readConfig() throws IOException {
+    String text = Files.readString(Path.of("config.txt"));
+    System.out.println(text);
 }
 ```
 
@@ -113,18 +126,27 @@ C++ has no checked exceptions; `noexcept` marks functions that promise not to th
 ## 5. Custom exceptions
 
 ```java
-class InsufficientFundsException extends Exception {     // checked
+// Extends Exception, so it is a checked exception
+class InsufficientFundsException extends Exception {
+
+    // Extra information for whoever catches it
     private final double shortfall;
 
     InsufficientFundsException(double shortfall) {
-        super("Short by " + shortfall);
+        super("Short by " + shortfall);    // text for getMessage()
         this.shortfall = shortfall;
     }
-    double getShortfall() { return shortfall; }
+
+    double getShortfall() {
+        return shortfall;
+    }
 }
 
+// Inside the Account class:
 void withdraw(double amount) throws InsufficientFundsException {
-    if (amount > balance) throw new InsufficientFundsException(amount - balance);
+    if (amount > balance) {
+        throw new InsufficientFundsException(amount - balance);
+    }
     balance -= amount;
 }
 ```
@@ -140,9 +162,13 @@ In C++, derive from `std::exception` (or `std::runtime_error`) and override `wha
 **Java try-with-resources** closes anything implementing `AutoCloseable`, even if an exception occurs:
 
 ```java
-try (BufferedReader r = new BufferedReader(new FileReader("data.txt"))) {
+// The resource is opened inside the round brackets
+try (BufferedReader r =
+         new BufferedReader(new FileReader("data.txt"))) {
+
     System.out.println(r.readLine());
-}   // r.close() is called automatically
+
+}   // r.close() is called here automatically, even after an exception
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,672px)" class="dg" viewBox="0 0 600 150" role="img" aria-labelledby="oop-twr-t"><title id="oop-twr-t">The file is closed both when reading works and when it fails.</title><defs><marker id="ah-oop-twr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-twr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-twr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="dg-line" x1="185" y1="30" x2="218" y2="30" marker-end="url(#ah-oop-twr)"/><line class="dg-line" x1="315" y1="30" x2="348" y2="30" marker-end="url(#ah-oop-twr)"/><line class="dg-line" x1="445" y1="30" x2="478" y2="30" marker-end="url(#ah-oop-twr)"/><line class="dg-line" x1="185" y1="100" x2="218" y2="100" marker-end="url(#ah-oop-twr)"/><line class="dg-line-b" x1="315" y1="100" x2="348" y2="100" marker-end="url(#ah-oop-twr-b)"/><line class="dg-line" x1="445" y1="100" x2="478" y2="100" marker-end="url(#ah-oop-twr)"/><text class="dg-t-strong" x="70" y="30" text-anchor="end" style="font-size:14px">all well</text><rect class="dg-cell-a" x="90" y="10" width="95" height="40" rx="5"/><text class="dg-t-a" x="137.5" y="30" text-anchor="middle" style="font-size:14px">open</text><rect class="dg-cell-a" x="220" y="10" width="95" height="40" rx="5"/><text class="dg-t-a" x="267.5" y="30" text-anchor="middle" style="font-size:14px">read</text><rect class="dg-cell-c" x="350" y="10" width="95" height="40" rx="5"/><text class="dg-t-c" x="397.5" y="30" text-anchor="middle" style="font-size:14px">close</text><rect class="dg-cell" x="480" y="10" width="95" height="40" rx="5"/><text x="527.5" y="30" text-anchor="middle" style="font-size:14px">go on</text><text class="dg-t-strong" x="70" y="100" text-anchor="end" style="font-size:14px">error</text><rect class="dg-cell-a" x="90" y="80" width="95" height="40" rx="5"/><text class="dg-t-a" x="137.5" y="100" text-anchor="middle" style="font-size:14px">open</text><rect class="dg-cell-b" x="220" y="80" width="95" height="40" rx="5"/><text class="dg-t-b" x="267.5" y="100" text-anchor="middle" style="font-size:14px">read fails</text><rect class="dg-cell-c" x="350" y="80" width="95" height="40" rx="5"/><text class="dg-t-c" x="397.5" y="100" text-anchor="middle" style="font-size:14px">close</text><rect class="dg-cell-b" x="480" y="80" width="95" height="40" rx="5"/><text class="dg-t-b" x="527.5" y="100" text-anchor="middle" style="font-size:14px">catch</text><text class="dg-t-c" x="397" y="138" text-anchor="middle" style="font-size:13px">closed on both paths</text></svg><figcaption>try-with-resources and RAII give the same guarantee: there is no path that leaves the block without closing the file.</figcaption></figure>

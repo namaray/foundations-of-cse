@@ -44,15 +44,36 @@ d.bark();    // its own:   "Rex barks"
 ```java
 // Java
 class Animal {
+
+    // protected: subclasses can use it directly
     protected String name;
-    Animal(String name) { this.name = name; }
-    void eat() { System.out.println(name + " eats"); }
+
+    Animal(String name) {
+        this.name = name;
+    }
+
+    void eat() {
+        System.out.println(name + " eats");
+    }
 }
 
+// Dog gets name and eat() from Animal
 class Dog extends Animal {
-    Dog(String name) { super(name); }       // must be the first statement
-    void bark() { System.out.println(name + " barks"); }
+
+    Dog(String name) {
+        super(name);    // call Animal's constructor; must come first
+    }
+
+    // Something only dogs can do
+    void bark() {
+        System.out.println(name + " barks");
+    }
 }
+
+// Using the classes
+Dog d = new Dog("Rex");
+d.eat();     // inherited from Animal: prints Rex eats
+d.bark();    // Dog's own method: prints Rex barks
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,694px)" class="dg" viewBox="0 0 620 212" role="img" aria-labelledby="oop-dog-t"><title id="oop-dog-t">Dog inherits from Animal, so a Dog object contains an Animal part and a Dog part.</title><defs><marker id="ah-oop-dog" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-dog-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-dog-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="dg-line" d="M105,145 V130.0 H105"/><path class="dg-line" d="M105,115 V130.0"/><rect class="dg-cell-c" x="320" y="32" width="240" height="155" rx="10"/><rect class="dg-cell" x="20" y="10" width="170" height="92" rx="4"/><rect class="dg-cell-a" x="20" y="10" width="170" height="30" rx="4"/><text class="dg-t-a" x="105" y="25" text-anchor="middle" style="font-size:14px">Animal</text><text class="" x="30" y="55.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">name</text><line class="dg-line" x1="20" y1="71" x2="190" y2="71"/><text class="" x="30" y="86.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">eat()</text><rect class="dg-cell" x="20" y="145" width="170" height="61" rx="4"/><rect class="dg-cell-c" x="20" y="145" width="170" height="30" rx="4"/><text class="dg-t-c" x="105" y="160" text-anchor="middle" style="font-size:14px">Dog</text><text class="" x="30" y="190.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">bark()</text><path class="dg-cell" d="M105,102 l-8,13 h16 Z"/><text class="dg-t-strong" x="440" y="14" text-anchor="middle" style="font-size:14px">the object d in memory</text><rect class="dg-cell-a" x="340" y="50" width="200" height="66" rx="5"/><text class="dg-t-a" x="440" y="68" text-anchor="middle" style="font-size:14px">Animal part</text><text class="" x="440" y="94" text-anchor="middle" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">name = "Rex"</text><text class="dg-t-c" x="440" y="140" text-anchor="middle" style="font-size:14px">Dog part</text><text class="dg-t-muted" x="440" y="163" text-anchor="middle" style="font-size:13px">no new fields here</text></svg><figcaption>The hollow triangle points from child to parent. d.eat() works because there is a real Animal inside every Dog.</figcaption></figure>
@@ -118,13 +139,23 @@ If the base class has no default constructor, the derived constructor **must** c
 A derived class can **override** a base method by providing its own version with the **same signature**.
 
 ```java
-class Animal { void sound() { System.out.println("..."); } }
+class Animal {
+    void sound() {
+        System.out.println("...");
+    }
+}
+
 class Cat extends Animal {
+
+    // Replaces Animal's version
     @Override
-    void sound() { System.out.println("Meow"); }   // replaces Animal's version
+    void sound() {
+        System.out.println("Meow");
+    }
+
     void both() {
-        super.sound();                             // call the parent's version
-        sound();
+        super.sound();    // the parent's version: prints ...
+        sound();          // this class's version: prints Meow
     }
 }
 ```
@@ -171,9 +202,18 @@ class Cat extends Animal {
 
 ```java
 class Car {
-    private final Engine engine;      // a Car has an Engine
-    Car(Engine e) { engine = e; }
-    void start() { engine.ignite(); }  // delegate to the part
+
+    // A Car HAS an Engine: it is stored as a field, not inherited
+    private final Engine engine;
+
+    // The engine is handed in from outside
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    void start() {
+        engine.ignite();    // delegate: let the part do the work
+    }
 }
 ```
 

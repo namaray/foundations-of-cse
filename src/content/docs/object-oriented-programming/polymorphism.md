@@ -165,7 +165,9 @@ if (Circle *c = dynamic_cast<Circle *>(s)) {     // checked at run time
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,672px)" class="dg" viewBox="0 0 600 145" role="img" aria-labelledby="oop-downcast-t"><title id="oop-downcast-t">dynamic_cast to Circle gives a pointer for a Circle and nullptr for a Square.</title><defs><marker id="ah-oop-downcast" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-downcast-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-downcast-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="dg-line-a" x1="85" y1="36" x2="138" y2="36" marker-end="url(#ah-oop-downcast-a)"/><line class="dg-line" x1="230" y1="36" x2="398" y2="36" marker-end="url(#ah-oop-downcast)"/><line class="dg-line-a" x1="85" y1="104" x2="138" y2="104" marker-end="url(#ah-oop-downcast-a)"/><line class="dg-line-b" x1="230" y1="104" x2="398" y2="104" marker-end="url(#ah-oop-downcast-b)"/><rect class="dg-cell-a" x="5" y="15" width="80" height="42" rx="5"/><text class="dg-t-a" x="45" y="36" text-anchor="middle" style="font-size:14px">Shape *</text><rect class="dg-cell" x="140" y="15" width="90" height="42" rx="5"/><text x="185" y="36" text-anchor="middle" style="font-size:14px">Circle</text><text class="dg-t-muted" x="314" y="23" text-anchor="middle" style="font-size:12.5px">really a Circle?</text><text class="dg-t-c" x="314" y="51" text-anchor="middle" style="font-size:13px">yes</text><rect class="dg-cell-c" x="400" y="15" width="190" height="42" rx="5"/><text class="dg-t-c" x="495" y="36" text-anchor="middle" style="font-size:14px">a pointer to the Circle</text><rect class="dg-cell-a" x="5" y="83" width="80" height="42" rx="5"/><text class="dg-t-a" x="45" y="104" text-anchor="middle" style="font-size:14px">Shape *</text><rect class="dg-cell" x="140" y="83" width="90" height="42" rx="5"/><text x="185" y="104" text-anchor="middle" style="font-size:14px">Square</text><text class="dg-t-muted" x="314" y="91" text-anchor="middle" style="font-size:12.5px">really a Circle?</text><text class="dg-t-b" x="314" y="119" text-anchor="middle" style="font-size:13px">no</text><rect class="dg-cell-b" x="400" y="83" width="190" height="42" rx="5"/><text class="dg-t-b" x="495" y="104" text-anchor="middle" style="font-size:14px">nullptr</text></svg><figcaption>dynamic_cast&lt;Circle *&gt;(s) asks the object what it is before answering. That is why you must test the result for nullptr.</figcaption></figure>
 
 ```java
-if (shape instanceof Circle c) {                 // Java 16+ pattern matching
+// Java 16+: test the type and get a Circle variable in one step
+if (shape instanceof Circle c) {
+    // c can be used only here, where it is certainly a Circle
     System.out.println(c.radius());
 }
 ```
@@ -177,8 +179,11 @@ Frequent downcasting is a design smell: a virtual method usually does the job be
 In Java, **every non-static, non-private, non-final method is virtual** automatically: no keyword is needed.
 
 ```java
+// The variable's type is Animal, but the object is a Dog
 Animal a = new Dog("Rex");
-a.sound();       // calls Dog's sound(): dynamic dispatch
+
+// The object decides, so Dog's version of sound() runs
+a.sound();
 ```
 
 - Static methods are **hidden**, not overridden: the call is chosen by the declared type.

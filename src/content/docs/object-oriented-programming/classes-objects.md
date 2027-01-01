@@ -43,14 +43,28 @@ int main() {
 ```java
 // Java
 class Rectangle {
-    private double width, height;
 
-    Rectangle(double w, double h) { width = w; height = h; }
-    double area() { return width * height; }
+    // Fields: private, so only this class can use them directly
+    private double width;
+    private double height;
+
+    // Constructor: same name as the class, no return type
+    Rectangle(double w, double h) {
+        width = w;
+        height = h;
+    }
+
+    // Method: works on the fields of the object it is called on
+    double area() {
+        return width * height;
+    }
 }
 
-Rectangle r = new Rectangle(3, 4);   // objects always live on the heap
-System.out.println(r.area());        // 12.0; no delete: the garbage collector frees it
+// Using the class: in Java, objects always live on the heap
+Rectangle r = new Rectangle(3, 4);
+System.out.println(r.area());    // prints 12.0
+
+// There is no delete: the garbage collector frees the object later
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,717px)" class="dg" viewBox="0 0 640 225" role="img" aria-labelledby="oop-memory-t"><title id="oop-memory-t">In C++ r is the object on the stack and p points to an object on the heap; in Java r is always a reference to a heap object.</title><defs><marker id="ah-oop-memory" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-memory-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-memory-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="dg-cell" x="5" y="30" width="370" height="160" rx="10"/><rect class="dg-cell" x="390" y="30" width="245" height="160" rx="10"/><line class="dg-line" x1="195" y1="40" x2="195" y2="180" stroke-dasharray="5 4"/><line class="dg-line-a" x1="72" y1="148" x2="243" y2="148" marker-end="url(#ah-oop-memory-a)"/><line class="dg-line" x1="505" y1="40" x2="505" y2="180" stroke-dasharray="5 4"/><line class="dg-line-a" x1="454" y1="116" x2="526" y2="116" marker-end="url(#ah-oop-memory-a)"/><text class="dg-t-strong" x="190" y="14" text-anchor="middle">C++</text><text class="dg-t-muted" x="190" y="208" text-anchor="middle" style="font-size:13px">you free the heap object with delete p</text><text class="dg-t-strong" x="512.5" y="14" text-anchor="middle">Java</text><text class="dg-t-muted" x="512.5" y="208" text-anchor="middle" style="font-size:13px">the garbage collector frees it</text><text class="dg-t-muted" x="95" y="48" text-anchor="middle" style="font-size:13px">stack</text><text class="dg-t-muted" x="290" y="48" text-anchor="middle" style="font-size:13px">heap</text><text class="dg-t-strong" x="25" y="86" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">r</text><rect class="dg-cell-c" x="50" y="68" width="44" height="36" rx="4"/><text class="dg-t-c" x="72" y="86" text-anchor="middle">3</text><rect class="dg-cell-c" x="94" y="68" width="44" height="36" rx="4"/><text class="dg-t-c" x="116" y="86" text-anchor="middle">4</text><text class="dg-t-strong" x="25" y="148" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">p</text><rect class="dg-cell-a" x="50" y="130" width="44" height="36" rx="3"/><circle class="dg-head-a" cx="72" cy="148" r="4.5"/><rect class="dg-cell-c" x="245" y="130" width="44" height="36" rx="4"/><text class="dg-t-c" x="267" y="148" text-anchor="middle">2</text><rect class="dg-cell-c" x="289" y="130" width="44" height="36" rx="4"/><text class="dg-t-c" x="311" y="148" text-anchor="middle">5</text><text class="dg-t-muted" x="450" y="48" text-anchor="middle" style="font-size:13px">stack</text><text class="dg-t-muted" x="575" y="48" text-anchor="middle" style="font-size:13px">heap</text><text class="dg-t-strong" x="410" y="116" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:13px">r</text><rect class="dg-cell-a" x="432" y="98" width="44" height="36" rx="3"/><circle class="dg-head-a" cx="454" cy="116" r="4.5"/><rect class="dg-cell-c" x="528" y="98" width="47" height="36" rx="4"/><text class="dg-t-c" x="551.5" y="116" text-anchor="middle">3.0</text><rect class="dg-cell-c" x="575" y="98" width="47" height="36" rx="4"/><text class="dg-t-c" x="598.5" y="116" text-anchor="middle">4.0</text></svg><figcaption>In C++ the variable r is the object itself, while p only knows where one is. In Java every object variable works like p.</figcaption></figure>
@@ -148,9 +162,12 @@ Inside a member function, **`this`** refers to the object the function was calle
 
 ```java
 class Point {
-    int x, y;
+    int x;
+    int y;
+
+    // The parameters have the same names as the fields
     Point(int x, int y) {
-        this.x = x;          // field x = parameter x
+        this.x = x;    // this.x is the field, x is the parameter
         this.y = y;
     }
 }
@@ -168,19 +185,29 @@ A **static** member belongs to the **class**, not to individual objects: there i
 
 ```java
 class Student {
-    static int count = 0;        // shared by all students
+
+    // static: one copy, shared by all students
+    static int count = 0;
+
+    // Not static: every student has their own name
     String name;
 
     Student(String name) {
         this.name = name;
-        count++;                 // every new student increments the same counter
+        count++;    // each new student raises the same shared counter
     }
 
-    static int getCount() { return count; }   // called on the class
+    // Static method: called on the class, no object needed
+    static int getCount() {
+        return count;
+    }
 }
 
-new Student("A"); new Student("B");
-System.out.println(Student.getCount());       // 2
+// Using the class
+new Student("A");    // count becomes 1
+new Student("B");    // count becomes 2
+
+System.out.println(Student.getCount());    // prints 2
 ```
 
 <figure class="diagram"><svg style="--dg-min:460px;max-width:min(100%,672px)" class="dg" viewBox="0 0 600 200" role="img" aria-labelledby="oop-static-t"><title id="oop-static-t">One count in the class shared by two Student objects, each with its own name.</title><defs><marker id="ah-oop-static" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-static-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-a" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ah-oop-static-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head-b" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="dg-line-b" x1="160" y1="120" x2="260" y2="59" marker-end="url(#ah-oop-static-b)"/><line class="dg-line-b" x1="440" y1="120" x2="340" y2="59" marker-end="url(#ah-oop-static-b)"/><rect class="dg-cell-b" x="200" y="14" width="200" height="42" rx="5"/><text class="dg-t-b" x="300" y="35" text-anchor="middle">Student.count = 2</text><rect class="dg-cell" x="70" y="120" width="180" height="61" rx="4"/><rect class="dg-cell-c" x="70" y="120" width="180" height="30" rx="4"/><text class="dg-t-c" x="160" y="135" text-anchor="middle" style="font-size:14px">student A</text><text class="" x="80" y="165.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">name = "A"</text><rect class="dg-cell" x="350" y="120" width="180" height="61" rx="4"/><rect class="dg-cell-c" x="350" y="120" width="180" height="30" rx="4"/><text class="dg-t-c" x="440" y="135" text-anchor="middle" style="font-size:14px">student B</text><text class="" x="360" y="165.5" text-anchor="start" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:12.5px">name = "B"</text><text class="dg-t-muted" x="415" y="35" style="font-size:13px">one copy, in the class</text><text class="dg-t-b" x="300" y="104" text-anchor="middle" style="font-size:13px">shared</text></svg><figcaption>Each object has its own name, but both see the same count. It exists even before the first student is created.</figcaption></figure>
