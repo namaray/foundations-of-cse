@@ -1,23 +1,10 @@
 """Figures for Structured Programming (C): mostly pictures of what is in memory at each step."""
+from _code import box, code
 from _place import Course
 from _db import rel
 from dg import D, N, tidytree
 
 C = Course('structured-programming')
-
-
-def code(d, x, y, s, cls='', anchor='start', size=13):
-    """One line of program text in the site's code font."""
-    c = {'': '', 'a': 'dg-t-a', 'b': 'dg-t-b', 'c': 'dg-t-c', 'muted': 'dg-t-muted', 'strong': 'dg-t-strong'}[cls]
-    s = s.replace('&', '&amp;').replace('<', '&lt;')
-    d.raw(f'<text class="{c}" x="{x}" y="{y}" text-anchor="{anchor}" style="font-family:var(--__sl-font-mono);font-variant-ligatures:none;font-size:{size}px">{s}</text>')
-
-
-def box(d, x, y, v, name=None, addr=None, kind='', w=64, h=38):
-    """A variable: a box with its name above and its address below."""
-    d.cell(x, y, w, h, v, kind, rx=3)
-    if name: code(d, x + w / 2, y - 12, name, 'strong', 'middle')
-    if addr: d.text(x + w / 2, y + h + 13, addr, 'muted', size=12)
 
 
 # ---------------------------------------------------------------- C basics
