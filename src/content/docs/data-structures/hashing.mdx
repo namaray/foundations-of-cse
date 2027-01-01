@@ -18,6 +18,10 @@ lesson:
     A hash function turns a key straight into a table index, so search, insert and delete take $O(1)$ **on average**. Collisions are unavoidable: **chaining** keeps a list per slot, while **open addressing** probes for another free slot. Performance depends on the **load factor** $\alpha = n/m$, so tables are resized before they get too full.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 **Hashing** maps a key directly to a position in a table using a **hash function** $h(k)$. Search, insert and delete then take **$O(1)$ on average**, far faster than the $O(\log n)$ of a balanced tree.
 
 ## 1. Hash functions
@@ -136,6 +140,17 @@ When $\alpha$ passes a threshold (often 0.75 for chaining, 0.5 for linear probin
 ## 7. Applications
 
 Symbol tables in compilers, database indexing, caches, sets and dictionaries (Python `dict`, Java `HashMap`), duplicate detection, and password storage (with cryptographic hashes, a related but different idea).
+
+## Try it yourself
+
+Insert the same keys with each method. The next key from the worked example is filled in for you. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ chaining: 'Chaining', linearprobe: 'Linear probing', quadratic: 'Quadratic probing', double: 'Double hashing' }} />
+
+**Things to try**
+
+1. Insert 85, 92, 73 and 101 with each method and check the result against the tables above.
+2. With linear probing, delete 85 and then search for 92. What would go wrong if the slot were simply emptied?
 
 ## Summary
 

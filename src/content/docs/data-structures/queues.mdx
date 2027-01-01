@@ -18,6 +18,10 @@ lesson:
     A queue inserts at the **rear** and removes from the **front**: first in, first out (**FIFO**). A plain array queue strands free slots at the front; a **circular queue** wraps the indices with modulo arithmetic to reuse them. A **priority queue** instead removes the highest-priority item first, usually with a heap.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 A **queue** inserts at one end (the **rear**) and removes from the other (the **front**). The first item in is the first item out: **FIFO**. Think of a line at a ticket counter.
 
 ## 1. Operations
@@ -131,6 +135,17 @@ The binary heap is the standard choice. See [Heaps](/data-structures/heaps/).
 - **Buffers:** keyboard input, printer spooling, network packets.
 - **Simulations** of customers waiting for service.
 - **Priority queues:** Dijkstra's shortest path, Huffman coding, event-driven simulation.
+
+## Try it yourself
+
+See the flaw in the simple queue, then how a ring fixes it. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ linear: 'Simple array queue', circular: 'Circular queue' }} />
+
+**Things to try**
+
+1. In the **simple queue**, dequeue twice and then fill it up. What does it report, and is that true?
+2. In the **circular queue**, keep enqueuing until it is full. How many items does it hold, and why not 5?
 
 ## Summary
 

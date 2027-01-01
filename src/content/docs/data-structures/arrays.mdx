@@ -18,6 +18,10 @@ lesson:
     An array stores equal-sized elements **contiguously**, so the address of `A[i]` is base $+\; w \cdot i$ and access is $O(1)$. The price is $O(n)$ insertion and deletion in the middle. A 2-D array is laid out row by row (**row-major**, C) or column by column (**column-major**, Fortran).
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 An **array** stores elements of the same type in **contiguous memory**. Because every element has the same size, the address of any element can be computed directly, which gives $O(1)$ access by index.
 
 ## 1. One-dimensional arrays
@@ -112,6 +116,18 @@ Other formats include linked representations and CSR (compressed sparse row).
 **Strengths:** $O(1)$ random access, excellent cache performance (neighbours are adjacent in memory), and no per-element pointer overhead.
 
 **Weaknesses:** fixed size (for static arrays), and insertion or deletion in the middle is $O(n)$.
+
+## Try it yourself
+
+Insert, delete and search one step at a time. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ array: 'Array', dynamic: 'Dynamic array', address: '2-D address' }} />
+
+**Things to try**
+
+1. Insert at index 0, then at the end. Why is one so much slower?
+2. Search for 74 with both searches and compare the number of comparisons.
+3. In **Dynamic array**, append nine values. At which appends does everything get copied?
 
 ## Summary
 

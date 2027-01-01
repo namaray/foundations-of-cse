@@ -18,6 +18,10 @@ lesson:
     A tree is a hierarchy with one root and no cycles. In a **binary search tree** every left subtree holds smaller keys and every right subtree larger ones, so search, insert and delete follow one root-to-leaf path: $O(h)$. That is $O(\log n)$ when the tree is balanced and $O(n)$ when it degenerates into a chain.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 A **tree** is a hierarchical structure of nodes connected by edges, with one **root** and no cycles. A tree with $n$ nodes always has exactly $n - 1$ edges.
 
 ## 1. Terminology
@@ -154,6 +158,18 @@ Search for the key; where the search falls off the tree, attach a new leaf.
 | Search, insert, delete | $O(\log n)$ | $O(n)$ |
 
 Inserting keys in sorted order (1, 2, 3, 4, …) produces a skewed tree that is no better than a linked list. [Self-balancing trees](/data-structures/balanced-trees/) fix this.
+
+## Try it yourself
+
+Insert, search and delete keys, and watch the four traversals. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ bst: 'Binary search tree' }} />
+
+**Things to try**
+
+1. Write down the inorder traversal before you run it. What do you notice about the result?
+2. Delete 20, then 30, then 50. Which of the three cases is each one?
+3. Load the keys in sorted order and search for 60. What has gone wrong?
 
 ## Summary
 

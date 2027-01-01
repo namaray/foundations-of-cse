@@ -18,6 +18,10 @@ lesson:
     A linked list chains **nodes** through pointers, so it grows one node at a time and inserts or deletes in $O(1)$ once you hold the right node. You lose $O(1)$ indexing: reaching the $k$-th item takes $O(k)$ steps. Many list problems are solved by walking **two pointers** at different speeds.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 A **linked list** is a sequence of **nodes**, where each node holds data and a pointer to the next node. Nodes can live anywhere in memory, so the list grows and shrinks one node at a time without moving the others.
 
 ```text
@@ -161,6 +165,18 @@ Use the same two pointers: when the fast one reaches the end, the slow one is in
 - Chaining in [hash tables](/data-structures/hashing/)
 - Polynomial arithmetic: each node stores a coefficient and an exponent
 - Undo history, music playlists, and LRU caches (doubly linked list + hash map)
+
+## Try it yourself
+
+Follow the pointers as they change. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ singly: 'Singly linked list', cycle: 'Cycle detection' }} />
+
+**Things to try**
+
+1. Insert a node in the middle. Which pointer is set first, and what would be lost in the other order?
+2. Reverse the list and step through it until you can say what `prev`, `cur` and `next` each hold.
+3. In **Cycle detection**, link the last node to 0 (NULL) and see how the method ends.
 
 ## Summary
 

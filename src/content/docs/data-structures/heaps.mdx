@@ -20,6 +20,10 @@ lesson:
     A binary heap is a **complete** binary tree where every parent is at least as large as its children (max-heap), so the maximum is always at the root. Being complete, it lives in an **array** with no pointers. Insert and extract-max each walk one path: $O(\log n)$. That makes heaps the standard **priority queue** and the engine of heapsort.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 A **binary heap** is a **complete** binary tree that satisfies the **heap property**:
 
 - **Max-heap:** every parent is greater than or equal to its children, so the maximum is at the root.
@@ -137,6 +141,18 @@ More advanced heaps (binomial, Fibonacci) speed up merging and decrease-key; Fib
 - **Top-$k$** problems: keep a min-heap of size $k$
 - **Median of a stream:** a max-heap for the lower half plus a min-heap for the upper half
 - CPU and event scheduling
+
+## Try it yourself
+
+The tree and the array change together, because they are the same data. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ maxheap: 'Max-heap', minheap: 'Min-heap' }} />
+
+**Things to try**
+
+1. Insert 85 and compare it with the figure above.
+2. Build a heap from `4, 10, 3, 5, 1` and check each swap against the worked example.
+3. Run Heapsort on the max-heap. Why does it sort in increasing order?
 
 ## Summary
 

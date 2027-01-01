@@ -15,6 +15,10 @@ lesson:
     We compare algorithms by how their cost **grows** with input size $n$, ignoring constants. $O$ is an upper bound, $\Omega$ a lower bound and $\Theta$ a tight bound. **Amortized** analysis averages a sequence of operations, which is why a dynamic array append is $O(1)$ even though resizing is expensive.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 Complexity analysis measures how the **running time** or **memory** of an algorithm grows as the input size $n$ grows. We ignore constant factors and machine details and compare *growth rates*.
 
 ## 1. Asymptotic notation
@@ -117,6 +121,17 @@ Space complexity counts the **extra** memory an algorithm uses beyond its input.
 - Iterative sum of an array: $O(1)$ extra space.
 - Merge sort: $O(n)$ for the temporary array.
 - Recursive algorithms use stack space proportional to the **recursion depth**. Recursive factorial uses $O(n)$; recursive binary search uses $O(\log n)$.
+
+## Try it yourself
+
+Compare the growth rates for any n, then count the steps of a loop one at a time. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ growth: 'How fast costs grow', loops: 'Counting steps' }} />
+
+**Things to try**
+
+1. Set n to 1,000 and then 1,000,000. How many extra steps does log n need?
+2. In **Counting steps**, run *Loop inside a loop* with n = 4 and n = 8. How many times more steps is that?
 
 ## Summary
 

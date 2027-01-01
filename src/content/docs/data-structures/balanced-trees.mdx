@@ -18,6 +18,10 @@ lesson:
     Self-balancing trees keep their height $O(\log n)$ so every operation stays fast. **AVL** trees keep subtree heights within 1 using $O(1)$ **rotations**; **red–black** trees use colour rules for a looser, cheaper balance; **B-trees** pack many keys per node so a lookup touches only a few disk blocks.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 A plain [BST](/data-structures/trees-and-bst/) can degrade to height $O(n)$. **Self-balancing** trees restructure themselves on insertion and deletion to keep the height at $O(\log n)$, so every operation stays $O(\log n)$ in the **worst case**.
 
 ## 1. AVL trees
@@ -149,6 +153,18 @@ A **B+ tree** is the variant almost every database and file system uses:
 | Duplicate keys in internal nodes | No | Yes (as routing keys) |
 | Range queries | Need a tree traversal | Walk the linked leaves |
 | Typical use | General-purpose | Database indexes (MySQL InnoDB, PostgreSQL), file systems |
+
+## Try it yourself
+
+Watch each tree repair itself after an insertion. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ avl: 'AVL tree', redblack: 'Red–black tree', btree: 'B-tree' }} />
+
+**Things to try**
+
+1. In **AVL**, insert 25 and then 28. Name the case before the simulation does.
+2. In **Red–black**, keep inserting the suggested keys. When is recolouring enough?
+3. In **B-tree**, insert until the root splits. Which way does the tree grow?
 
 ## Summary
 

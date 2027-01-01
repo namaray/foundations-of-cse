@@ -18,6 +18,10 @@ lesson:
     A **trie** stores strings one character per edge, so search costs $O(L)$ for a word of length $L$, regardless of how many words are stored. **Segment trees** and **Fenwick trees** answer range queries (sums, minimums) on an array that keeps changing, in $O(\log n)$ per query and update.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 These three structures are less common in undergraduate exams than BSTs or heaps, but they appear in admission tests, programming contests and technical interviews.
 
 ## 1. Tries (prefix trees)
@@ -101,6 +105,18 @@ A range sum is `prefix_sum(r) - prefix_sum(l - 1)`. Both operations are $O(\log 
 | Range min/max | No | Not easily | Yes |
 | Range update | No | With tricks | Yes (lazy propagation) |
 | Code size | Tiny | Small | Larger |
+
+## Try it yourself
+
+Three structures, one tab each. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ trie: 'Trie', segment: 'Segment tree', fenwick: 'Fenwick tree' }} />
+
+**Things to try**
+
+1. In the **Trie**, search for `ca`. The path exists, so why is it not found?
+2. In the **Segment tree**, sum 0 to 7 and then 1 to 6. Why does the second need more boxes?
+3. In the **Fenwick tree**, work out which bars make up the prefix sum to 7 before you run it.
 
 ## Summary
 

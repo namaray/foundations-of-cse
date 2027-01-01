@@ -18,6 +18,10 @@ lesson:
     A stack adds and removes at one end only, the **top**, so the last item in is the first out (**LIFO**). Every operation is $O(1)$. That simple rule handles brackets, expression conversion and evaluation, undo, backtracking and every function call your program makes.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 A **stack** is a collection where insertion and removal happen at the same end, called the **top**. The last item pushed is the first one popped: **LIFO** (last in, first out). Think of a pile of plates.
 
 ## 1. Operations
@@ -152,6 +156,18 @@ Result: **48**.
 - **Depth-first search** of a graph (iterative version).
 - **Backtracking:** mazes, N-Queens.
 - **Next greater element** and stock-span problems (monotonic stack).
+
+## Try it yourself
+
+Push and pop, then watch a stack check brackets and handle expressions. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ stack: 'Stack', brackets: 'Balanced brackets', infix: 'Infix to postfix', postfix: 'Evaluate postfix' }} />
+
+**Things to try**
+
+1. Check `( [ ) ]`. Every bracket has a partner, so why does it fail?
+2. Before pressing Convert, write the postfix of `(A + B) * (C - D) / E` on paper.
+3. Evaluate `8 2 -`, then `2 8 -`. Which operand is popped first?
 
 ## Summary
 

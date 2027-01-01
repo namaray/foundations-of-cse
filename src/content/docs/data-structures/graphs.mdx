@@ -20,6 +20,10 @@ lesson:
     A graph is vertices joined by edges. Store it as an **adjacency matrix** ($V^2$ space, $O(1)$ edge test) when dense, or an **adjacency list** ($V + E$ space) when sparse. **BFS** explores level by level with a queue and finds fewest-edge paths; **DFS** dives deep with a stack or recursion. Both take $O(V + E)$.
 ---
 
+import DsSim from '../../../components/sims/DsSim.astro';
+
+Would you rather see it move first? [Jump to the simulation](#try-it-yourself).
+
 A **graph** $G = (V, E)$ is a set of **vertices** $V$ joined by **edges** $E$. Graphs model networks of any kind: roads, social connections, web links, task dependencies, circuits.
 
 This page covers graphs as a **data structure**. Shortest paths, spanning trees and flows are covered in [Algorithms](/algorithms/).
@@ -110,6 +114,18 @@ Two standard methods, both $O(V + E)$:
 
 - **Kahn's algorithm:** repeatedly remove a vertex with in-degree 0 (using a queue) and decrease its neighbours' in-degrees. If some vertices are never removed, the graph has a cycle.
 - **DFS:** output vertices in decreasing order of DFS finishing time.
+
+## Try it yourself
+
+Watch the queue and the call stack decide which vertex comes next. Press an operation to play it, or use **Next** to go one step at a time.
+
+<DsSim sims={{ traverse: 'BFS and DFS', topological: 'Topological sort' }} />
+
+**Things to try**
+
+1. Write down the BFS order from 0 before you run it, then do the same for DFS.
+2. Load **Two pieces**. Which vertices are never visited, and why?
+3. In **Topological sort**, add a cycle and run it again. Which vertices get stuck?
 
 ## Summary
 
