@@ -63,6 +63,10 @@ export const syllabus = [
 		],
 	},
 	{
+		label: 'Demo Class Prep',
+		courses: [{ slug: 'demo-class', title: 'Demo Class Prep' }],
+	},
+	{
 		label: 'Exam & Interview Prep',
 		courses: [{ slug: 'exam-prep', title: 'Exam & Interview Prep' }],
 	},

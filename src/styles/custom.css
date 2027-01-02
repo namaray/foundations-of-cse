@@ -381,6 +381,68 @@ figure.diagram svg.dg {
 	margin-bottom: 0.75rem;
 }
 
+/* ---------- Demo class topics: one collapsible box per topic ---------- */
+.sl-markdown-content details.demo-topic {
+	border: 1px solid var(--cse-border);
+	border-radius: 0.6rem;
+	padding: 0 1rem;
+}
+.sl-markdown-content details.demo-topic > summary {
+	color: var(--sl-color-text-accent);
+	font-weight: 700;
+	padding-block: 0.75rem;
+	cursor: pointer;
+}
+.sl-markdown-content details.demo-topic[open] {
+	padding-bottom: 1rem;
+}
+.sl-markdown-content details.demo-topic[open] > summary {
+	border-bottom: 1px solid var(--sl-color-hairline);
+	margin-bottom: 1rem;
+}
+.sl-markdown-content details.demo-topic h3 {
+	font-size: var(--sl-text-xl);
+}
+.sl-markdown-content details.demo-topic td:first-child {
+	white-space: nowrap;
+}
+.sl-markdown-content details.demo-topic ol > li + li {
+	margin-top: 0.6rem;
+}
+/* On a phone, each step becomes a small card instead of a squeezed table row. */
+@media (max-width: 40rem) {
+	.sl-markdown-content details.demo-topic {
+		padding-inline: 0.6rem;
+	}
+	.sl-markdown-content details.demo-topic :is(table, tbody, tr, td) {
+		display: block;
+	}
+	.sl-markdown-content details.demo-topic :is(tbody, tr, td) {
+		margin-top: 0;
+	}
+	.sl-markdown-content details.demo-topic pre {
+		font-size: 0.8rem;
+	}
+	.sl-markdown-content details.demo-topic thead {
+		display: none;
+	}
+	.sl-markdown-content details.demo-topic tr {
+		padding: 0.6rem 0.75rem;
+	}
+	.sl-markdown-content details.demo-topic td {
+		border: 0;
+		padding: 0.15rem 0;
+	}
+	.sl-markdown-content details.demo-topic td:first-child {
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	.sl-markdown-content details.demo-topic td:nth-child(3)::before {
+		content: 'Write: ';
+		font-weight: 700;
+	}
+}
+
 /* Lesson section headings that start with a number read as steps. */
 .sl-markdown-content h2 {
 	scroll-margin-top: 5rem;

@@ -19,6 +19,8 @@ sidebar:
 - Teach with one worked example on the board.
 - End with a short question to check understanding.
 
+For a short session of 4–5 minutes, see [Demo class prep](/demo-class/): ready classes and follow-up questions for nine courses.
+
 ## Viva questions to practice
 
 Collect the questions you are asked or expect to be asked here, grouped by course.
